@@ -919,7 +919,7 @@ Estimates are focused solo days for one developer using AI assistance. They assu
 
 **Assumptions if unanswered**
 
-- Single user; backend loopback behind Tailscale Serve; English UI, with Indonesian TTS/voice where available.
+- Single user; backend loopback behind Tailscale Serve; English UI with UK English TTS; speech recognition follows the device locale.
 - Android package `dev.antinormies.gtm`, minSdk 31, compile/target SDK 36 (pin after Phase 4 check).
 - Timezone defaults to the system (`Asia/Jakarta` here); work hours 09:00–17:00.
 - Tasks are personal/project work; no calendar sync in v1.

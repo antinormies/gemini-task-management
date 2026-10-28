@@ -49,7 +49,7 @@ These are the decisions this plan now follows:
 3. **Speech is the default tab.** Tap the orb to start; tap again or pause for ~10 s to finish. The prototype's state machine and permission/error behavior are kept, adapted to GTM's server-side proposal flow.
 4. **On-device speech by default.** Android's `SpeechRecognizer` (on-device when available) produces the transcript; **only the transcript** goes to the backend. The backend uses Gemini 3.8 Flash **text** with the same action schema. Cloud audio transcription is a v1.1 opt-in.
 5. **Capture card for creates, proposal sheet for changes.** A simple create can be confirmed from the card; updates, archives, multi-actions, and low-confidence results open a review sheet with field diffs. Destructive actions always require a tap.
-6. **Short spoken confirmation, optional.** GTM adds a brief TTS confirmation (“Added to your tasks”) with a mute setting. TTS is not a chat reply.
+6. **Short spoken confirmation, optional.** GTM adds a brief TTS confirmation (“Added to your tasks”) with a mute setting, spoken in UK English from Google's TTS engine. TTS is not a chat reply.
 7. **System is a real diagnostics screen.** Keep the reference's panel layout, but show GTM's tasks, AI usage from `ai_runs`, DB/backups/logs, `agy`/Gemini engine facts, paired device, and actions: back up, rebuild FTS, unpair.
 8. **Visual language, not literal pixels.** Use the reference's tokens and hierarchy; implement in Compose with the Android system font (Roboto), edge-to-edge layout, and a dark variant for Tasks/System while the speech stage stays dark.
 
@@ -523,7 +523,7 @@ The model only proposes; the server applies after confirmation. No audio reaches
 
 - **Simple create:** capture card with title/project/estimate/priority/due; **Add to tasks** or **Discard**. Add calls the apply endpoint.
 - **Update/archive/multi/low confidence:** proposal sheet with diff; Apply/Cancel; destructive requires a tap.
-- **Spoken confirmation:** optional short TTS after apply (“Added to your tasks” / “Moved to Friday”); muted in Settings. Never a long chat reply.
+- **Spoken confirmation:** optional short TTS after apply (“Added to your tasks” / “Moved to Friday”), UK English (`Locale.UK`), muted in Settings. Never a long chat reply.
 - **Toast + live region** after apply; new task shows its short display key.
 - On error: “Nothing was saved — the orb is still ready”; Retry/Allow microphone.
 
@@ -654,7 +654,7 @@ Screenshot tests for the three tabs and task detail are optional but useful for 
 | Gradle/AGP mismatch without Android Studio | Build blocked | Pin wrapper/AGP early; build `assembleDebug` day one |
 | Tailscale/WARP conflict | Phone unreachable | Test both; prefer Tailscale; document fallback |
 | Scope creep (sprints, teams, vectors) | Delay | Explicit non-goals; map to projects/statuses |
-| TTS voice/locale gaps | No Indonesian voice | `isLanguageAvailable`; fall back to English; mute option |
+| TTS voice/locale gaps | Silent or wrong accent | Pin Google engine; `setLanguage(en-GB)`; fall back to en-US; mute option |
 
 ---
 
