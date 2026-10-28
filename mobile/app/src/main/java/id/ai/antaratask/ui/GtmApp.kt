@@ -262,20 +262,20 @@ private fun ConnectingScreen(state: UiState, onRetry: () -> Unit) {
                 CircularProgressIndicator()
                 Spacer(Modifier.height(14.dp))
                 Text(
-                    "Connecting to your local server…",
+                    "Connecting…",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
             } else {
                 Text(
-                    "Can't reach the local server",
+                    "Can't reach the server",
                     style = MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    state.error ?: "Check that the server is running and adb reverse is set.",
+                    state.error ?: "Check your connection and try again.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center

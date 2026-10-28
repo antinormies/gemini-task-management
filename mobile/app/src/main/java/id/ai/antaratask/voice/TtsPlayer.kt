@@ -65,14 +65,19 @@ class TtsPlayer(context: Context) : TextToSpeech.OnInitListener {
             runCatching { tts.language = Locale.US }
             return
         }
-        // Prefer an on-device en-GB voice over a network one.
+        // Pin an on-device en-GB voice when one is installed; a network voice
+        // would break offline confirmations, so the engine default is better.
         runCatching { pickVoice(tts, uk)?.let { tts.voice = it } }
     }
 
     private fun pickVoice(tts: TextToSpeech, locale: Locale): Voice? =
         runCatching { tts.voices }.getOrNull()
-            ?.filter { it.locale.language == locale.language && it.locale.country == locale.country }
-            ?.minWithOrNull(compareBy({ it.isNetworkConnectionRequired }, { it.name }))
+            ?.filter {
+                it.locale.language == locale.language &&
+                    it.locale.country == locale.country &&
+                    !it.isNetworkConnectionRequired
+            }
+            ?.minByOrNull { it.name }
 
     fun speak(text: String) {
         val tts = engine ?: return

@@ -7,7 +7,9 @@ android {
     namespace = "id.ai.antaratask"
     compileSdk = 36
 
-    val autoPairKey = (project.findProperty("GTM_AUTO_PAIR_KEY") as String?) ?: ""
+    val autoPairKey = (project.findProperty("GTM_AUTO_PAIR_KEY") as String?)
+        ?: System.getenv("GTM_AUTO_PAIR_KEY")
+        ?: ""
     val escapedAutoPairKey = autoPairKey.replace("\\", "\\\\").replace("\"", "\\\"")
 
     defaultConfig {
