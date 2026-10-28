@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -7,7 +9,12 @@ android {
     namespace = "id.ai.antaratask"
     compileSdk = 36
 
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
     val autoPairKey = (project.findProperty("GTM_AUTO_PAIR_KEY") as String?)
+        ?: localProperties.getProperty("GTM_AUTO_PAIR_KEY")
         ?: System.getenv("GTM_AUTO_PAIR_KEY")
         ?: ""
     val escapedAutoPairKey = autoPairKey.replace("\\", "\\\\").replace("\"", "\\\"")
