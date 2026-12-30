@@ -1,6 +1,6 @@
 package id.ai.antaratask.ui.screens
 
-import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,7 +51,7 @@ fun LoginScreen(state: UiState, onToken: (String) -> Unit) {
     val c = NumoTheme.colors
     val t = NumoTheme.type
     val space = NumoTheme.space
-    val activity = androidx.compose.ui.platform.LocalContext.current as? Activity
+    val activity = LocalActivity.current
     val scope = rememberCoroutineScope()
     val configured = BuildConfig.GTM_GOOGLE_CLIENT_ID.isNotBlank()
     var busy by remember { mutableStateOf(false) }
