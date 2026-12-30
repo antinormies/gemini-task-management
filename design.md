@@ -1,4 +1,4 @@
-# AntaraTask AI — Mobile Design System
+# AntaraTask — Mobile Design System
 
 **Status:** authoritative for `mobile/` UI on `feat/new-ui`. Supersedes the visual
 sections (0, 4, 5) of [MOBILE.md](docs/MOBILE.md), which remain the behavioural and
