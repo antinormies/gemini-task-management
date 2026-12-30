@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -7,7 +9,14 @@ android {
     namespace = "id.ai.antaratask"
     compileSdk = 36
 
-    val googleClientId = (project.findProperty("GTM_GOOGLE_CLIENT_ID") as String?) ?: ""
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+    val googleClientId = (project.findProperty("GTM_GOOGLE_CLIENT_ID") as String?)
+        ?: localProperties.getProperty("GTM_GOOGLE_CLIENT_ID")
+        ?: System.getenv("GTM_GOOGLE_CLIENT_ID")
+        ?: ""
     val escapedGoogleClientId = googleClientId.replace("\\", "\\\\").replace("\"", "\\\"")
 
     defaultConfig {

@@ -8,7 +8,9 @@ import androidx.security.crypto.MasterKey
 
 class TokenStore(context: Context) {
     private val appContext = context.applicationContext
-    private val prefs = appContext.getSharedPreferences("gtm_settings", Context.MODE_PRIVATE)
+
+    /** Always the production backend; the app never talks to a local server. */
+    val serverUrl: String = BuildConfig.GTM_BASE_URL
 
     private val securePrefs by lazy {
         val masterKey = MasterKey.Builder(appContext)
@@ -22,12 +24,6 @@ class TokenStore(context: Context) {
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )
     }
-
-    var serverUrl: String
-        get() = prefs.getString("server_url", BuildConfig.GTM_BASE_URL)
-            ?.takeUnless { it.startsWith("http://127.0.0.1") || it.startsWith("http://localhost") }
-            ?: BuildConfig.GTM_BASE_URL
-        set(value) = prefs.edit().putString("server_url", value.trim().trimEnd('/')).apply()
 
     var token: String?
         get() = runCatching { securePrefs.getString("token", null) }.getOrNull()
@@ -43,6 +39,5 @@ class TokenStore(context: Context) {
 
     fun clear() {
         token = null
-        prefs.edit().remove("server_url").apply()
     }
 }
