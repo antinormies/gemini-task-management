@@ -48,6 +48,9 @@ Restart the backend, then open /login.
     ./gradlew :app:assembleDebug --no-daemon \
       -PGTM_GOOGLE_CLIENT_ID=<web-client-id>.apps.googleusercontent.com
 
+Instead of passing -P each time, put GTM_GOOGLE_CLIENT_ID=<web-client-id> in the
+git-ignored mobile/local.properties, or export it as an environment variable.
+
 The client ID is compiled into BuildConfig.GTM_GOOGLE_CLIENT_ID. Without it,
 the login screen shows a configuration message instead of calling Google.
 The Android OAuth client still needs the package name and signing SHA-1.
